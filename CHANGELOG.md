@@ -11,7 +11,7 @@ Instead this file uses a date-based structure.
 ### Changed
 
 - Update renovatebot/renovate to v44.252.8 (giantswarm/renovate-presets#155)
-- Open and update Renovate PRs once a day between 04:00 and 07:00 UTC.
+- Open Renovate PRs at night between 22:00 and 05:00 UTC and at any time on weekends.
 
 ## Unreleased
 
