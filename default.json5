@@ -21,6 +21,10 @@
   "prConcurrentLimit": 10,
   "prHourlyLimit": 2,
 
+  // Open and update PRs once a day, between 04:00 and 04:59 UTC.
+  // Security updates ignore this schedule.
+  "schedule": ["* 4 * * *"],
+
   "ignorePaths": [
     ".github/workflows/zz_generated.*",
     ".github/workflows/codeql-analysis.yml",
