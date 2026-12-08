@@ -22,11 +22,8 @@
   "prHourlyLimit": 2,
 
   // Open and update PRs once a day, between 04:00 and 06:59 UTC.
+  // Security updates ignore this schedule.
   "schedule": ["* 4-6 * * *"],
-  // Open security update PRs at any time.
-  "vulnerabilityAlerts": {
-    "schedule": ["at any time"]
-  },
 
   "ignorePaths": [
     ".github/workflows/zz_generated.*",
