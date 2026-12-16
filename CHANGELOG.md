@@ -8,6 +8,10 @@ Instead this file uses a date-based structure.
 
 ## [Unreleased]
 
+### Added
+
+- Add the opt-in `ai-models.json5` preset for kagent ModelConfig updates from models.dev.
+
 ### Changed
 
 - Update renovatebot/renovate to v44.252.8 (giantswarm/renovate-presets#155)
