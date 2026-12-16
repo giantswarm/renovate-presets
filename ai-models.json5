@@ -1,0 +1,45 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  customDatasources: {
+    "models-dev-openai": {
+      defaultRegistryUrlTemplate: "https://models.dev/api.json",
+      transformTemplates: ['{"releases": [openai.models.*[$not(status in ["alpha", "beta", "deprecated"])].{"version": id}]}'],
+    },
+    "models-dev-anthropic": {
+      defaultRegistryUrlTemplate: "https://models.dev/api.json",
+      transformTemplates: ['{"releases": [anthropic.models.*[$not(status in ["alpha", "beta", "deprecated"])].{"version": id}]}'],
+    },
+  },
+  // Treat versioned resource names as pins. Multiple generations may coexist.
+  customManagers: [
+    {
+      customType: "jsonata",
+      fileFormat: "yaml",
+      managerFilePatterns: ["/(^|/)modelconfigs/[^/]+\\.ya?ml$/", "/(^|/)modelconfig(-[^/]+)?\\.ya?ml$/"],
+      matchStrings: [
+        '$[kind = "ModelConfig" and $substringBefore(apiVersion, "/") = "api.kagent.dev" and $not($contains(metadata.name, /-[0-9]+([.][0-9]+)?$/)) and spec.provider = "OpenAI" and $contains(spec.model, /^gpt-[0-9]+([.][0-9]+)?-(astra|luna|sol|terra)$/)].{"depName": "gpt-" & $split(spec.model, "-")[2], "currentValue": spec.model}',
+      ],
+      datasourceTemplate: "custom.models-dev-openai",
+      versioningTemplate: "regex:^gpt-(?<major>[0-9]+)(?:[.](?<minor>[0-9]+))?-(?<compatibility>astra|luna|sol|terra)$",
+    },
+    {
+      customType: "jsonata",
+      fileFormat: "yaml",
+      managerFilePatterns: ["/(^|/)modelconfigs/[^/]+\\.ya?ml$/", "/(^|/)modelconfig(-[^/]+)?\\.ya?ml$/"],
+      matchStrings: [
+        '$[kind = "ModelConfig" and $substringBefore(apiVersion, "/") = "api.kagent.dev" and $not($contains(metadata.name, /-[0-9]+([.][0-9]+)?$/)) and spec.provider = "Anthropic" and $contains(spec.model, /^claude-(haiku|sonnet|opus|fable)-[0-9]+(-[0-9]{1,2})?$/)].{"depName": "claude-" & $split(spec.model, "-")[1], "currentValue": spec.model}',
+      ],
+      datasourceTemplate: "custom.models-dev-anthropic",
+      versioningTemplate: "regex:^claude-(?<compatibility>haiku|sonnet|opus|fable)-(?<major>[0-9]+)(?:-(?<minor>[0-9]{1,2}))?$",
+    },
+  ],
+  packageRules: [
+    {
+      matchDatasources: ["custom.models-dev-openai", "custom.models-dev-anthropic"],
+      groupName: "ModelConfig {{{depName}}}",
+      separateMajorMinor: false,
+      automerge: false,
+      prBodyNotes: ["Verify access with the target account and run agent evaluations before merging. A models.dev listing does not guarantee availability."],
+    },
+  ],
+}
