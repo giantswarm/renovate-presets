@@ -63,6 +63,13 @@
       "versioning": "semver"
     },
     {
+      "description": "Let golang `X.Y.Z-alpineA.B` pins move to a newer Alpine release, which docker versioning never does.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/(^|\\/)golang$/"],
+      "matchCurrentValue": "/^\\d+\\.\\d+\\.\\d+-alpine\\d+\\.\\d+$/",
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-alpine(?<build>\\d+)\\.(?<revision>\\d+)$"
+    },
+    {
       // Allow updating deps that use a `-gs1` (or bare `-gs`) fork suffix.
       // `ignoreUnstable: false` alone would also propose every other
       // pre-release (`-rc.N`, `-alpha.N`, `-gs-<sha>` commit builds), so

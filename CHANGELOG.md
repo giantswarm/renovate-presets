@@ -16,6 +16,7 @@ Instead this file uses a date-based structure.
 
 - Update renovatebot/renovate to v44.252.8 (giantswarm/renovate-presets#155)
 - Open Renovate PRs at night between 22:00 and 05:00 UTC and at any time on weekends.
+- `default.json5`: `golang` image pins with an Alpine release suffix (`1.27.4-alpine3.23`) use regex versioning, so they can move to a newer Alpine release (`1.27.5-alpine3.25`). Docker versioning never changes a tag suffix, so such a pin silently got no more updates once Go stopped publishing tags for its Alpine release. A move to a newer Alpine release alone (`1.27.5-alpine3.24` to `1.27.5-alpine3.25`) counts as a patch update.
 
 ## Unreleased
 
