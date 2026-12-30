@@ -63,10 +63,27 @@
       "versioning": "semver"
     },
     {
-      "description": "Let golang `X.Y.Z-alpineA.B` pins move to a newer Alpine release, which docker versioning never does.",
+      "description": "Let `X-alpineA.B` image pins move to a newer Alpine release, which docker versioning never does.",
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["/(^|\\/)golang$/"],
+      "matchPackageNames": ["!/(^|\\/)haproxy$/"],
+      "matchCurrentValue": "/^\\d+-alpine\\d+\\.\\d+$/",
+      "versionCompatibility": null,
+      "versioning": "regex:^(?<major>\\d+)-alpine(?<build>\\d+)\\.(?<revision>\\d+)$"
+    },
+    {
+      "description": "Let `X.Y-alpineA.B` image pins move to a newer Alpine release, which docker versioning never does.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["!/(^|\\/)haproxy$/"],
+      "matchCurrentValue": "/^\\d+\\.\\d+-alpine\\d+\\.\\d+$/",
+      "versionCompatibility": null,
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)-alpine(?<build>\\d+)\\.(?<revision>\\d+)$"
+    },
+    {
+      "description": "Let `X.Y.Z-alpineA.B` image pins move to a newer Alpine release, which docker versioning never does.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["!/(^|\\/)haproxy$/"],
       "matchCurrentValue": "/^\\d+\\.\\d+\\.\\d+-alpine\\d+\\.\\d+$/",
+      "versionCompatibility": null,
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-alpine(?<build>\\d+)\\.(?<revision>\\d+)$"
     },
     {
